@@ -1,0 +1,279 @@
+/* ---------- Переменные и сброс ---------- */
+:root {
+  --color-dark: #1c1c21;
+  --color-lime: #b8f000;
+  --color-lime-light: #e4ff8f;
+  --color-white: #ffffff;
+  --font-main: 'Montserrat', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  font-family: var(--font-main);
+  color: var(--color-dark);
+  background-color: var(--color-dark);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ---------- Кнопка ---------- */
+.button {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 40px;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  transform: translateY(-2px);
+}
+
+/* ---------- Приветственный блок ---------- */
+.header {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 88px;
+  background: linear-gradient(135deg, var(--color-lime-light) 0%, var(--color-lime) 100%);
+}
+
+.header::before,
+.header::after {
+  content: '✦';
+  position: absolute;
+  color: var(--color-dark);
+  opacity: 0.85;
+}
+
+.header::before {
+  top: 40px;
+  right: 18%;
+  font-size: 48px;
+}
+
+.header::after {
+  bottom: 28px;
+  right: 8%;
+  font-size: 28px;
+}
+
+.header__inner {
+  position: relative;
+}
+
+.header__title {
+  margin-bottom: 24px;
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.header__text {
+  max-width: 520px;
+  margin-bottom: 32px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ---------- Полоса с названиями игр (без анимации) ---------- */
+.ticker {
+  overflow: hidden;
+  padding: 14px 0;
+  background-color: var(--color-lime);
+  color: var(--color-dark);
+}
+
+.ticker__list {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  padding-left: 24px;
+}
+
+.ticker__item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker__item::after {
+  content: '✦';
+}
+
+/* ---------- Блок «Об играх» ---------- */
+.about {
+  padding: 80px 0 96px;
+  color: var(--color-white);
+}
+
+.about__title {
+  margin-bottom: 20px;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.about__text {
+  max-width: 560px;
+  margin-bottom: 48px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.about__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ---------- Карточка игры (ссылка целиком) ---------- */
+.game-card {
+  display: block;
+  height: 100%;
+  padding: 12px 12px 20px;
+  border-radius: 20px;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 32px rgba(184, 240, 0, 0.35);
+}
+
+.game-card:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+.game-card__image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  font-size: 56px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  transition: transform 0.25s;
+}
+
+.game-card:hover .game-card__image {
+  transform: scale(1.03);
+}
+
+.game-card__image--guess {
+  background: linear-gradient(135deg, #b497ff, #7d5cf0);
+}
+
+.game-card__image--arithmetic {
+  font-size: 40px;
+  background: linear-gradient(135deg, #ffe066, #ff9f1c);
+}
+
+.game-card__image--reverse {
+  background: linear-gradient(135deg, #c7b5ff, #8f7bf5);
+  transform: scaleX(-1);
+}
+
+.game-card:hover .game-card__image--reverse {
+  transform: scaleX(-1) scale(1.03);
+}
+
+.game-card__image--rps {
+  font-size: 40px;
+  background: linear-gradient(135deg, #ff6b6b, #3ecf8e);
+}
+
+.game-card__image--quiz {
+  background: linear-gradient(135deg, #d4ff6b, #7ed321);
+}
+
+.game-card__image--colors {
+  background:
+    linear-gradient(90deg, #ff4d4d 0 25%, #ffb400 25% 50%, #2ecc71 50% 75%, #3b82f6 75% 100%);
+}
+
+.game-card__label {
+  display: block;
+  margin-bottom: 6px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a8a93;
+}
+
+.game-card__title {
+  padding: 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* ---------- Заглушки блока «Мини-игры» ---------- */
+.games {
+  padding: 48px 0;
+  color: var(--color-white);
+  background-color: #26262c;
+}
+
+.games__title {
+  margin-bottom: 24px;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.games__item {
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: 600;
+}
+
+/* ---------- Подвал ---------- */
+.footer {
+  padding: 20px 0;
+  background-color: var(--color-lime);
+  text-align: center;
+}
+
+.footer__text {
+  font-size: 14px;
+  font-weight: 700;
+}

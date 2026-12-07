@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайт мини-игр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+  <header class="header">
+    <div class="container header__inner">
+      <h1 class="header__title">Добро пожаловать<br>на мой сайт мини-игр</h1>
+      <p class="header__text">
+        Тебя ждут простые мини-игры. Если готов, нажимай
+        <b>«Посмотреть»</b> и приступай!
+      </p>
+      <a class="button" href="#about">Посмотреть</a>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <ul class="ticker__list">
+      <li class="ticker__item">Викторина</li>
+      <li class="ticker__item">Угадай число</li>
+      <li class="ticker__item">Переверни текст</li>
+      <li class="ticker__item">Простая арифметика</li>
+      <li class="ticker__item">Камень, ножницы, бумага</li>
+      <li class="ticker__item">Генератор случайных цветов</li>
+    </ul>
+  </div>
+
+  <main>
+    <section class="about" id="about">
+      <div class="container">
+        <h2 class="about__title">Об играх</h2>
+        <p class="about__text">
+          В моей коллекции представлено 6 игр на разные темы.<br>
+          Игры несложные — в них может поиграть каждый.<br>
+          Все игры доступны для пользования.
+        </p>
+
+        <ul class="about__list">
+          <li class="about__item">
+            <a class="game-card" href="#guess-number">
+              <div class="game-card__image game-card__image--guess">?</div>
+              <span class="game-card__label">Игра №1</span>
+              <h3 class="game-card__title">Угадай число</h3>
+            </a>
+          </li>
+          <li class="about__item">
+            <a class="game-card" href="#arithmetic">
+              <div class="game-card__image game-card__image--arithmetic">+ − × ÷</div>
+              <span class="game-card__label">Игра №2</span>
+              <h3 class="game-card__title">Простая арифметика</h3>
+            </a>
+          </li>
+          <li class="about__item">
+            <a class="game-card" href="#text-reverse">
+              <div class="game-card__image game-card__image--reverse">abc</div>
+              <span class="game-card__label">Игра №3</span>
+              <h3 class="game-card__title">Переверни текст</h3>
+            </a>
+          </li>
+          <li class="about__item">
+            <a class="game-card" href="#rps">
+              <div class="game-card__image game-card__image--rps">✊ ✋ ✌</div>
+              <span class="game-card__label">Игра №4</span>
+              <h3 class="game-card__title">Камень, ножницы, бумага</h3>
+            </a>
+          </li>
+          <li class="about__item">
+            <a class="game-card" href="#quiz">
+              <div class="game-card__image game-card__image--quiz">1 2 3</div>
+              <span class="game-card__label">Игра №5</span>
+              <h3 class="game-card__title">Простая викторина</h3>
+            </a>
+          </li>
+          <li class="about__item">
+            <a class="game-card" href="#colors">
+              <div class="game-card__image game-card__image--colors"></div>
+              <span class="game-card__label">Игра №6</span>
+              <h3 class="game-card__title">Генератор случайных цветов</h3>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="games">
+      <div class="container">
+        <h2 class="games__title">Мини-игры</h2>
+        <div class="games__item" id="guess-number">Угадай число</div>
+        <div class="games__item" id="arithmetic">Простая арифметика</div>
+        <div class="games__item" id="text-reverse">Переверни текст</div>
+        <div class="games__item" id="rps">Камень, ножницы, бумага</div>
+        <div class="games__item" id="quiz">Простая викторина</div>
+        <div class="games__item" id="colors">Генератор случайных цветов</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__text">Все права защищены.</p>
+  </footer>
+
+</body>
+</html>
